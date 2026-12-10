@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -155,20 +155,20 @@
 <body>
   <main class="card" aria-label="sergio casal creator year greeting">
     
-    <div class="greeting"><span id="greeting">buenos días</span></div>
+    <div class="greeting"><span id="greeting">good morning</span></div>
     <div class="time" id="time" aria-live="off">9:41 am</div>
     <div class="date" id="date"></div>
     <div class="rule" aria-hidden="true"></div>
     <div class="quote" id="quote"></div>
     <div class="intention">
-      <label for="intention">hoy</label>
+      <label for="intention">Today</label>
       <input id="intention" maxlength="80" placeholder="write down one thing that would improve your day" aria-label="today's intention">
     </div>
     <div class="saved" id="saved" aria-live="polite"></div>
   </main>
   <script>
     const quotes = [
-      "Haz lo que está en tu mano y suelta el resto"
+      "Do what you can and let the rest go."
     ];
     const pad = n => String(n).padStart(2, "0");
     const safeGet = key => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -177,20 +177,20 @@
       try {
         localStorage.setItem(key, value);
         const saved = document.getElementById("saved");
-        saved.textContent = "guardado en este dispositivo";
+        saved.textContent = "saved on this device";
         clearTimeout(flashTimer);
         flashTimer = setTimeout(() => { saved.textContent = ""; }, 1600);
       } catch { /* Storage can be disabled by the browser. */ }
     }
     const intentionInput = document.getElementById("intention");
     function dayKey(date) {
-      return `sergio-creator-intencion-${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+      return `sergio-creator-intention-${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
     }
     function render() {
       const now = new Date();
       const hour = now.getHours();
-      document.getElementById("greeting").textContent = hour < 12 ? "buenos días" : hour < 17 ? "buenas tardes" : "buenas noches";
-      document.getElementById("time").textContent = `${hour % 12 || 12}:${pad(now.getMinutes())} ${hour < 12 ? "a. m." : "p. m."}`;
+      document.getElementById("greeting").textContent = hour < 12 ? "good morning" : hour < 17 ? "good afternoon" : "good evening";
+      document.getElementById("time").textContent = `${hour % 12 || 12}:${pad(now.getMinutes())} ${hour < 12 ? "am" : "pm"}`;
       document.getElementById("date").textContent = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
       const dayNumber = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
       document.getElementById("quote").textContent = `“${quotes[dayNumber % quotes.length]}”`;
